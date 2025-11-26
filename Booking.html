@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Online Health Checkup Booking Portal</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fa;
+    }
+    header {
+      background: #1e88e5;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 10px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .login-container, .booking-page {
+      max-width: 600px;
+      margin: 40px auto;
+      background: white;
+                                                                                 29
+      padding: 25px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .login-container h2, .booking-form h2, .services h2 {
+      text-align: center;
+      color: #1e88e5;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    input, select, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      background-color: #1e88e5;
+      color: white;
+      border: none;
+      margin-top: 15px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1565c0;
+    }
+    .error-msg {
+      color: red;
+      text-align: center;
+                                                                             30
+      margin-top: 10px;
+    }
+    .success-msg {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+    .logout-btn {
+      background: #e53935;
+      float: right;
+      margin: 10px;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .logout-btn:hover {
+      background: #c62828;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #eee;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  
+
+
+                                                                         31
+<!-- LOGIN PAGE -->
+  <div id="loginPage" class="login-container">
+    <h2>Login to Health Portal</h2>
+    <form id="loginForm">
+      <label>Username:</label>
+      <input type="text" id="username" required />
+      <label>Password:</label>
+      <input type="password" id="password" required />
+      <button type="submit">Login</button>
+      <p id="loginError" class="error-msg"></p>
+    </form>
+  </div>
+
+  <!-- BOOKING PAGE -->
+  <div id="bookingPage" class="booking-page" style="display:none;">
+    <header>
+      <h1>Online Health Checkup Booking Portal</h1>
+      <nav>
+        <a href="#">Home</a>
+        <a href="#services">Services</a>
+        <a href="#booking">Book Now</a>
+      </nav>
+      <div id="welcomeUser" class="welcome-user"></div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </header>
+
+    <section class="hero">
+      <h2>Book Your Health Checkup</h2>
+      <p>Choose your preferred hospital, doctor, and time</p>
+      <a href="#booking" class="btn">Get Started</a>
+    </section>
+    <section id="services" class="services">
+      
+                                                                            32
+<h2>Health Checkup Packages</h2>
+      <ul>
+        <li>🩺 Basic Health Checkup</li>
+        <li>🧪 Full Body Analysis</li>
+        <li>🍬 Diabetes Panel</li>
+        <li>❤ Cardiac & BP Screening</li>
+      </ul>
+    </section>
+
+    <section id="booking" class="booking-form">
+      <h2>Appointment Booking Form</h2>
+      <form id="checkupForm">
+        <label>Full Name:</label>
+        <input type="text" name="name" required />
+
+        <label>Gender:</label>
+        <select name="gender" required>
+          <option value="">--Select--</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+
+        <label>Age:</label>
+        <input type="number" name="age" min="1" max="120" required />
+
+        <label>Email Address:</label>
+        <input type="email" name="email" required />
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required />
+        <label>Address:</label>
+        <textarea name="address" rows="2" required></textarea>
+                                                                          33
+        <label>Hospital Name:</label>
+        <select name="hospital" required>
+          <option>Apollo Hospital</option>
+          <option>Rainbow Hospital</option>
+          <option>Fortis Health</option>
+        </select>
+
+        <label>Doctor Name:</label>
+        <select name="doctor" required>
+          <option>Dr. Priya Sharma (General)</option>
+          <option>Dr. Rajeev Menon (Cardio)</option>
+          <option>Dr. Anjali Das (Diabetes)</option>
+        </select>
+
+        <label>Checkup Package:</label>
+        <select name="package" required>
+          <option>Basic Health Checkup</option>
+          <option>Full Body Checkup</option>
+          <option>Diabetes Test</option>
+          <option>Heart & BP Test</option>
+        </select>
+
+        <label>Preferred Date:</label>
+        <input type="date" name="date" required />
+
+        <label>Appointment Time:</label>
+        <select name="time" required>
+          <option>9:00 AM</option>
+          <option>11:00 AM</option>
+          <option>2:00 PM</option>
+          <option>4:00 PM</option>
+        </select>
+       <label>Special Instructions:</label>
+                                                                         34
+     <textarea name="notes" rows="2" placeholder="e.g., fasting, allergies, etc."></textarea>
+
+        <label>
+          <input type="checkbox" name="terms" required /> I agree to the terms and conditions.
+        </label>
+
+        <button type="submit">Confirm Booking</button>
+        <div id="successMessage" class="success-msg"></div>
+      </form>
+    </section>
+
+    <section class="instructions">
+      <h2>Important Instructions for Patients</h2>
+      <ul>
+        <li>🕘 Arrive 15 minutes early.</li>
+        <li>🍽 Fasting for 10–12 hours may be required.</li>
+        <li>💊 Bring previous medical records.</li>
+        <li>📄 Carry ID proof.</li>
+        <li>📱 Keep phone available for confirmation.</li>
+        <li>😷 Notify hospital in case of symptoms.</li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>&copy; 2025 Health Booking Portal | Created as a Student Project</p>
+    </footer>
+  </div>
+
+ 
+
+
+
+
+                                                                          35
+ <script>
+    // LOGIN FUNCTIONALITY
+    const loginForm = document.getElementById("loginForm");
+    const loginPage = document.getElementById("loginPage");
+    const bookingPage = document.getElementById("bookingPage");
+
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      if (username === "user" && password === "1234") {
+        localStorage.setItem("isLoggedIn", "true");
+        localStorage.setItem("loggedInUser", username);
+        showBookingPage();
+      } else {
+        document.getElementById("loginError").textContent = "❌ Invalid username or password!";
+      }
+    });
+
+    // SHOW BOOKING PAGE IF LOGGED IN
+    function showBookingPage() {
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+      if (isLoggedIn) {
+        loginPage.style.display = "none";
+        bookingPage.style.display = "block";
+        const username = localStorage.getItem("loggedInUser");
+        document.getElementById("welcomeUser").innerHTML = 👋 Welcome, <b>${username}</b>;
+      }
+    }
+
+
+                                                                                 36
+  // LOGOUT FUNCTIONALITY
+    document.getElementById("logoutBtn").addEventListener("click", function () {
+      localStorage.removeItem("isLoggedIn");
+      localStorage.removeItem("loggedInUser");
+      loginPage.style.display = "block";
+      bookingPage.style.display = "none";
+    });
+
+    // BOOKING CONFIRMATION
+    document.getElementById("checkupForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      document.getElementById("successMessage").textContent = "✅ Appointment booked successfully!";
+      this.reset();
+    });
+
+    // CHECK LOGIN STATUS ON LOAD
+    window.onload = showBookingPage;
+  </script>
+</body>
+</html>
